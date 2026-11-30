@@ -725,6 +725,29 @@
             }
             .product .imgwrap {
                 overflow: hidden;
+                position: relative;
+            }
+            /* faixa "EM BREVE" no canto superior esquerdo da foto (30/11/2026: ainda não vendemos nada) */
+            .soon-ribbon {
+                position: absolute;
+                top: 26px;
+                left: -52px;
+                width: 200px;
+                transform: rotate(-45deg);
+                background: var(--ink);
+                color: #fff;
+                border-top: 2px solid var(--orange);
+                border-bottom: 2px solid var(--orange);
+                text-align: center;
+                font-family: "JetBrains Mono", monospace;
+                font-weight: 700;
+                font-size: 12px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                padding: 7px 0;
+                box-shadow: 0 6px 18px rgba(26, 22, 20, 0.22);
+                z-index: 2;
+                pointer-events: none;
             }
             .product img {
                 width: 100%;
@@ -1648,6 +1671,7 @@
             <div class="sm-box">
                 <div class="sm-gallery">
                     <div class="sm-main" id="smMain">
+                        <span class="soon-ribbon">Em breve</span>
                         <img id="smImg" src="" alt="" />
                         <div class="sm-lens" id="smLens"></div>
                     </div>
@@ -2230,7 +2254,7 @@
                 const el = document.createElement("div");
                 el.className = "product reveal";
                 el.innerHTML = `
-                    <div class="imgwrap"><img src="${p.imgs[0]}" alt="${p.nome}" loading="lazy" /></div>
+                    <div class="imgwrap"><span class="soon-ribbon">Em breve</span><img src="${p.imgs[0]}" alt="${p.nome}" loading="lazy" /></div>
                     <div class="info">
                         <span class="tagchip">${p.chip}</span>
                         <h3>${p.nome}</h3>
