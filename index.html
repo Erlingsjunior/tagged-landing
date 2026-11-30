@@ -2642,8 +2642,11 @@
                 justify-items: center;
                 gap: 12px;
                 padding: 8vh 24px calc(6vh + env(safe-area-inset-bottom, 0px));
-                border-top: 1px solid var(--line);
-                color: var(--ink-soft);
+                margin-top: 6vh;
+                /* faixa preta depois da linha (Erling: branco não ficou legal) */
+                background: var(--ink);
+                border-top: 3px solid var(--orange);
+                color: rgba(255, 255, 255, 0.72);
                 font-size: 13px;
                 text-align: center;
             }
@@ -2677,7 +2680,7 @@
             .foot-marcas__sep {
                 width: 1px;
                 height: 40px;
-                background: linear-gradient(transparent, var(--line), transparent);
+                background: linear-gradient(transparent, rgba(255, 255, 255, 0.28), transparent);
             }
             .foot-marcas__txt {
                 margin: 0;
