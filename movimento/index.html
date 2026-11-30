@@ -2031,6 +2031,10 @@
 
         <script>
             /* ── E-SHOP ── */
+            /* 🔒 30/11/2026 (Erling): ainda não vendemos nada. false = botão "Comprar" desabilitado
+               e checkout bloqueado em todos os produtos. Pra abrir as vendas: trocar pra true. */
+            const LOJA_ABERTA = false;
+
             const PRODUTOS = [
                 {
                     id: "camiseta",
@@ -2359,6 +2363,21 @@
                         openAviso(p);
                     };
                 }
+                /* 🔒 loja fechada: preço fica visível, compra não */
+                const vendaFechada = !LOJA_ABERTA && !!(p.compra || p.venda);
+                cta.style.opacity = vendaFechada ? "0.45" : "";
+                cta.style.pointerEvents = vendaFechada ? "none" : "";
+                cta.style.cursor = vendaFechada ? "not-allowed" : "";
+                cta.setAttribute("aria-disabled", vendaFechada ? "true" : "false");
+                cta.tabIndex = vendaFechada ? -1 : 0;
+                if (vendaFechada) {
+                    cta.textContent = "Em breve · ainda não está à venda";
+                    cta.onclick = (e) => e.preventDefault();
+                    precoEl.querySelectorAll(".preco-op").forEach((o) => {
+                        o.style.pointerEvents = "none";
+                        o.style.cursor = "default";
+                    });
+                }
                 const smCap = document.getElementById("smCap");
                 smThumbs.innerHTML = "";
                 p.imgs.forEach((src, k) => {
@@ -2568,6 +2587,7 @@
             }
 
             function openCheckout(p, vid) {
+                if (!LOJA_ABERTA) return; /* 🔒 loja fechada: nenhum caminho abre o PIX */
                 ckProd = p;
                 document.getElementById("ckProduto").textContent = p.nome;
                 const vs = document.getElementById("ckVariantes");
