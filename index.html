@@ -2636,6 +2636,53 @@
             @media (max-width: 600px) { .soon-grid { grid-template-columns: 1fr; } }
             .soon-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--creme); text-decoration: none; font-weight: 600; font-size: 14px; }
             .soon-cta:hover { background: var(--orange); }
+                    /* 🌊 rodapé de marcas: appTagg | T.I.Sunami Studio */
+            .foot-marcas-wrap {
+                display: grid;
+                justify-items: center;
+                gap: 12px;
+                padding: 8vh 24px calc(6vh + env(safe-area-inset-bottom, 0px));
+                border-top: 1px solid var(--line);
+                color: var(--ink-soft);
+                font-size: 13px;
+                text-align: center;
+            }
+            .foot-marcas {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 22px;
+                flex-wrap: wrap;
+            }
+            .foot-marcas img {
+                display: block;
+                height: 48px;
+                width: auto;
+            }
+            .foot-marcas__app {
+                border-radius: 12px;
+            }
+            .foot-marcas a {
+                display: block;
+                border-radius: 8px;
+                transition:
+                    transform 0.3s ease,
+                    filter 0.3s ease;
+            }
+            .foot-marcas a:hover,
+            .foot-marcas a:focus-visible {
+                transform: translateY(-2px);
+                filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.45));
+            }
+            .foot-marcas__sep {
+                width: 1px;
+                height: 40px;
+                background: linear-gradient(transparent, var(--line), transparent);
+            }
+            .foot-marcas__txt {
+                margin: 0;
+                letter-spacing: 0.02em;
+            }
         </style>
         <!-- 📊 Vercel Web Analytics: visitas e páginas vistas, sem cookie -->
         <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -4939,6 +4986,17 @@
                 REALTECH DO MUNDO
             </p>
         </section>
+        <!-- 🌊 rodapé de marcas (30/11/2026): appTagg | T.I.Sunami Studio, no modelo do KARMIKA -->
+        <footer class="foot-marcas-wrap">
+            <div class="foot-marcas">
+                <img src="assets/favicon-512.png" alt="appTagg" width="48" height="48" class="foot-marcas__app" />
+                <span class="foot-marcas__sep" aria-hidden="true"></span>
+                <a href="https://www.tisunami.com" target="_blank" rel="noopener" title="T.I.Sunami Studio"
+                    ><img src="assets/tisunami-simbolo.webp" alt="T.I.Sunami Studio" width="94" height="48"
+                /></a>
+            </div>
+            <p class="foot-marcas__txt">appTagg © 2026 T.I.Sunami Studio · Feito no Brasil</p>
+        </footer>
         <script>
             const isMobile = () =>
                 window.matchMedia("(max-width:768px)").matches;
